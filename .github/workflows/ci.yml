@@ -1,0 +1,15 @@
+name: ci
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sanity check the app
+        run: |
+          test -f index.html
+          grep -q "Bird Says" index.html
+          echo "ok: index.html present and titled"
